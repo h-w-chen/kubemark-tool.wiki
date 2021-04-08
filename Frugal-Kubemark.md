@@ -28,13 +28,14 @@ The latest road bump is the throughput of kube-scheduler. Being such a large sys
 * identify the inefficiency of scheduling and optimize them out
 ## further streamline/simplify the infra spin up/down 
 * re-order ha-proxy & TP to eliminate haproxy re-config & restartings
-* use GCP preemptive instances
+* use GCP preemptible instances for nodes
 * not to create resources that won't be used (like TP/RP minion related resources)
 * brute-force the clean-up of infra
 * parallel infra spin up/down
 
 # Tacked attempts and effects
-| attempt | brief desc | observed effect |
-| ------- |:------------:|:------------:|
-| double GC-c QPS | increased from 20 to 40 | saturation tear-down took half the time as before |
+| attempt | lead dev | brief desc | observed effect |
+| ------- |:--------:|:------------:|:------------:|
+| double GC-c QPS       | YingH  | increased from 20 to 40 | saturation tear-down took half the time as before |
+| improve kube-schedule | Yunwen |                         | WIP |
 
