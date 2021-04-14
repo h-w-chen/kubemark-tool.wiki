@@ -36,6 +36,7 @@ The latest road bump is the throughput of kube-scheduler. Being such a large sys
 # Tacked attempts and effects
 | attempt | lead dev | brief desc | observed effect |
 | ------- |:--------:|:------------:|:------------:|
-| double GC-c QPS       | YingH  | increased from 20 to 40 | saturation tear-down took half the time as before |
-| improve kube-schedule | Yunwen |                         | WIP |
-
+| double GC-c QPS        | YingH  | increased from 20 to 40 | saturation tear-down took half the time as before |
+| improve kube-scheduler | Yunwen | sched QPS increased from 30 to 57 | WIP; 57 not good enough |
+| sync in 1.18.5         | YingH  |                         | WIP |
+| alter infra cleanup    | Hongwe | brute-force delete GCP resources | cleanup takes about 5' (was 10'? for 1000 nodes) |
