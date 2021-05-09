@@ -26,17 +26,20 @@ The latest road bump is the throughput of kube-scheduler. Being such a large sys
 ## Optimize kube-scheduler for better QPS 
 * tune percentOfNodeToScore
 * identify the inefficiency of scheduling and optimize them out
+* leverage newer k8s scheduler (v1.18.5+ scheduler seems to have much better performance)
 ## further streamline/simplify the infra spin up/down 
 * re-order ha-proxy & TP to eliminate haproxy re-config & restartings
 * use GCP preemptible instances for nodes
 * not to create resources that won't be used (like TP/RP minion related resources)
 * brute-force the clean-up of infra
 * parallel infra spin up/down
+## strive to have less physical nodes to accommodate big number of virtual ones
 
 # Tacked attempts and effects
 | attempt | lead dev | brief desc | observed effect |
 | ------- |:--------:|:------------:|:------------:|
-| double GC-c QPS        | YingH  | increased from 20 to 40 | saturation tear-down took half the time as before |
-| improve kube-scheduler | Yunwen | sched QPS increased from 30 to 57 | WIP |
-| sync in 1.18.5         | YingH  |                         | WIP |
-| alter infra cleanup    | Hongwe | brute-force delete GCP resources | cleanup takes about 5' (was 10'? for 1000 nodes) |
+| double GC-c QPS        | YingH   | increased from 20 to 40 | saturation tear-down took half the time as before |
+| improve kube-scheduler | Yunwen  | sched QPS increased from 30 to 57 (10K nodes) | obsoleted by 1.18.5 scheduler |
+| sync in 1.18.5         | YingH   | port k8s v1.18.5 scheduler   | sched QPS reached 100 (5x10K) |
+| alter infra cleanup    | Hongwei | brute-force delete GCP resources | cleanup takes about 5' (was 10'? for 1000 nodes) |
+| re-order haproxy startup | yunwen | start haproxy as the last step in kube-up | WIP |
