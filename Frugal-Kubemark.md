@@ -34,6 +34,10 @@ The latest road bump is the throughput of kube-scheduler. Being such a large sys
 * brute-force the clean-up of infra
 * parallel infra spin up/down
 ## strive to have less physical nodes to accommodate big number of virtual ones
+* TODO
+## spend less time on saturation phase
+* faster qps for saturation phase
+* hand-populated saturation pods
 
 # Tacked attempts and effects
 | attempt | lead dev | brief desc | observed effect |
@@ -43,3 +47,4 @@ The latest road bump is the throughput of kube-scheduler. Being such a large sys
 | sync in 1.18.5         | YingH   | port k8s v1.18.5 scheduler   | sched QPS reached 100 (5x10K) |
 | alter infra cleanup    | Hongwei | brute-force delete GCP resources | cleanup takes about 5' (was 10'? for 1000 nodes) |
 | re-order haproxy startup | yunwen | start haproxy as the last step in kube-up | WIP |
+| hand-saturation        | Hongwei | saturation pods created with node assigned |     |
