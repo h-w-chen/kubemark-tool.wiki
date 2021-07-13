@@ -48,6 +48,10 @@ export ETCD_QUOTA_BACKEND_BYTES=8589934592
 export LOGROTATE_FILES_MAX_COUNT=50 LOGROTATE_MAX_SIZE=200M 
 export TEST_CLUSTER_LOG_LEVEL=--v=2 HOLLOW_KUBELET_TEST_LOG_LEVEL=--v=2 
 
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+export KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=200 --kube-api-burst=300"
+export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+
 ./cluster/kube-up.sh 
 ./test/kubemark/start-kubemark.sh
 ```
