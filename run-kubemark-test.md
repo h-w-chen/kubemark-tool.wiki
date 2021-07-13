@@ -1,5 +1,5 @@
 ## Running Kubemark perf test
-This blog records how k8s v1.21 is perf-tested using the kubemark cluster.
+This blog records how k8s v1.21 is perf-tested using the kubemark cluster, targeting 100 hollow nodes of density-30 test.
 
 Some env vars are inspired by [Running arktos scale-out kubemark](https://github.com/sonyafenge/arktos-tool/blob/master/perftools/Howtorunperf-tests-scaleout.md).
 
@@ -54,9 +54,15 @@ export TEST_CLUSTER_LOG_LEVEL=--v=2 HOLLOW_KUBELET_TEST_LOG_LEVEL=--v=2
 
 ### Run perf suite
 ```
-mkdir -p ~/logs/perf-test/gce-100/${RUN_PREFIX}
+export LOG_DIR=~/logs/perf-test/gce-100/${RUN_PREFIX}
+mkdir -p ${LOG_DIR}
 
-sonyali@sonyadev4:~/go/src/k8s.io/arktos$ SCALEOUT_TEST_TENANT=arktos RUN_NAME=etcd343-0312-1x500 TENANT_PERF_LOG_DIR=/home/sonyali/logs/perf-test/gce-500/arktos/${RUN_NAME}/${SCALEOUT_TEST_TENANT} nohup perf-tests/clusterloader2/run-e2e.sh --nodes=500 --provider=kubemark --kubeconfig=/home/sonyali/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark-proxy --report-dir=${TENANT_PERF_LOG_DIR} --testconfig=testing/density/config.yaml --testconfig=testing/load/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml > ${TENANT_PERF_LOG_DIR}/perf-run.log  2>&1  &
+export KUBECONFIG=~/kubernetes/test/kubemark/resources/kubeconfig.kubemark
+
+cd ~/arktos/perf-tests/clusterloader2/
+nohup ./clusterloader --nodes=100 --provider=kubemark --kubeconfig=${KUBECONFIG} --report-dir=${LOG_DIR} --testconfig=testing/density/config.yaml --testconfig=testing/load/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml > ${LOG_DIR}/perf-run.log  2>&1  &
+
+
 ```
 
 ### Collect test results
