@@ -1,6 +1,7 @@
 ## Running Kubemark perf test
 This blog records how k8s v1.21 is perf-tested using the kubemark cluster.
-This references [running arktos scale-out kubemark]()
+
+Some env vars are inspired by [Running arktos scale-out kubemark](https://github.com/sonyafenge/arktos-tool/blob/master/perftools/Howtorunperf-tests-scaleout.md).
 
 ### prepare the k8s binaries
 ```bash
