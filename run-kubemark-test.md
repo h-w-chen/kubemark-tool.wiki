@@ -58,15 +58,15 @@ export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-r
 
 ### Run perf suite
 ```
-export LOG_DIR=~/logs/perf-test/gce-100/${RUN_PREFIX}
+export LOG_DIR=/home/${USER}/logs/perf-test/gce-100/${RUN_PREFIX}
 mkdir -p ${LOG_DIR}
 
-export KUBECONFIG=~/kubernetes/test/kubemark/resources/kubeconfig.kubemark
-
 cd ~/arktos/perf-tests/clusterloader2/
-nohup ./clusterloader --nodes=100 --provider=kubemark --kubeconfig=${KUBECONFIG} --report-dir=${LOG_DIR} --testconfig=testing/density/config.yaml --testconfig=testing/load/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml > ${LOG_DIR}/perf-run.log  2>&1  &
-
-
+nohup ./cmd/clusterloader --nodes=100 --provider=kubemark --kubeconfig=/home/${USER}/kubernetes/test/kubemark/resources/kubeconfig.kubemark --report-dir=${LOG_DIR} --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml > ${LOG_DIR}/perf-run.log  2>&1  &
 ```
 
 ### Collect test results
+```
+cd ~/logs/perf-test/gce-100/hwtest-0708-100
+tail -f perf-run.log
+```
