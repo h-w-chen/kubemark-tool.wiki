@@ -56,6 +56,13 @@ export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-r
 ./test/kubemark/start-kubemark.sh
 ```
 
+for the record, below are variants targeting 15K hollow nodes:
+```
+export KUBEMARK_NUM_NODES=15000 NUM_NODES=160
+export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB MASTER_SIZE=n1-highmem-96
+export NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB
+```
+
 ### Run perf suite
 ```
 export LOG_DIR=/home/${USER}/logs/perf-test/gce-100/${RUN_PREFIX}
