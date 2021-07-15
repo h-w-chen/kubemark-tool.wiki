@@ -61,6 +61,8 @@ for the record, below are variants targeting 15K hollow nodes:
 export KUBEMARK_NUM_NODES=15000 NUM_NODES=160
 export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB MASTER_SIZE=n1-highmem-96
 export NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB
+unset PREEMPTIBLE_NODE
+export LOGROTATE_FILES_MAX_COUNT=200 LOGROTATE_MAX_SIZE=200M
 ```
 
 ### Run perf suite
