@@ -80,11 +80,21 @@ cd ~/logs/perf-test/gce-100/hwtest-0708-100
 tail -f perf-run.log
 
 // given kubemark master host name as foo-kubemark-master,
-mkdir kubemark-master-logs/
+mkdir -p ${LOG_DIR}/kubemark-master-logs/
 cd kubemark-master-logs/
 gcloud compute scp foo-kubemark-master:/var/log/kube* .
 
 mkdir -p ${LOG_DIR}/hollow-node-logs/
 cd ~/kubernetes/
-./cluster/kubectl.sh logs -n kubemark xxx-minion-xxx > ${LOG_DIR}/hollow-node-logs/xxx-minion-xxx.log
+./cluster/kubectl.sh logs -n kubemark hollow-node-xxxxx hollow-kubelet > ${LOG_DIR}/hollow-node-logs/hollow-node-xxxxx.log
+```
+
+* Save Prometheus data
+
+If Prometheus is enabled and has collected various metrics from components, it is wise to save its data.
+```
+cd ${LOG_DIR}
+gcloud compute ssh foo-kubemark-master --command 'curl -XPOST http://localhost:9090/api/v1/admin/tsdb/snapshot'
+gcloud compute ssh foo-kubemark-master --command 'cd /etc/srv/kubernetes/prometheus-2.2.1.linux-amd64/data/; sudo tar -czf prometheus_data_kubemark.gz snapshots/'
+gcloud compute scp foo-kubemark-master:/etc/srv/kubernetes/prometheus-2.2.1.linux-amd64/data/prometheus_data_kubemark.gz .
 ```
