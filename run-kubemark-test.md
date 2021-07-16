@@ -89,6 +89,9 @@ cd ~/kubernetes/
 ./cluster/kubectl.sh logs -n kubemark hollow-node-xxxxx hollow-kubelet > ${LOG_DIR}/hollow-node-logs/hollow-node-xxxxx.log
 ```
 
+hollow-kubelet log is redirected to /var/log/kubelet-$(NODE_NAME).log on the minion node.
+//todo: to get hold of the log file w/o external ip
+
 * Save Prometheus data
 
 If Prometheus is enabled and has collected various metrics from components, it is wise to save its data.
