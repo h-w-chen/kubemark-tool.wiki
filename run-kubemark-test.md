@@ -89,8 +89,10 @@ cd ~/kubernetes/
 ./cluster/kubectl.sh logs -n kubemark hollow-node-xxxxx hollow-kubelet > ${LOG_DIR}/hollow-node-logs/hollow-node-xxxxx.log
 ```
 
-hollow-kubelet log is redirected to /var/log/kubelet-$(NODE_NAME).log on the minion node.
-//todo: to get hold of the log file w/o external ip
+hollow-kubelet log is redirected to /var/log/kubelet-$(NODE_NAME).log on the minion nodes. Make sure you have sufficient permission, run
+```
+gcloud compute scp --internal-ip --zone us-central1-b ${RUN_PREFIX}-minion-group-xxxx:/var/log/kubelet-hollow-node-xxxx.log . 
+```
 
 * Save Prometheus data
 
