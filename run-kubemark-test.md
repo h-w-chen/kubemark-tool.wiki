@@ -74,8 +74,17 @@ cd ~/arktos/perf-tests/clusterloader2/
 nohup ./cmd/clusterloader --nodes=100 --provider=kubemark --kubeconfig=/home/${USER}/kubernetes/test/kubemark/resources/kubeconfig.kubemark --report-dir=${LOG_DIR} --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml > ${LOG_DIR}/perf-run.log  2>&1  &
 ```
 
-### Collect test results
+### Collect test result & logs
 ```
 cd ~/logs/perf-test/gce-100/hwtest-0708-100
 tail -f perf-run.log
+
+// given kubemark master host name as foo-kubemark-master,
+mkdir kubemark-master-logs/
+cd kubemark-master-logs/
+gcloud compute scp foo-kubemark-master:/var/log/kube* .
+
+mkdir -p ${LOG_DIR}/hollow-node-logs/
+cd ~/kubernetes/
+./cluster/kubectl.sh logs -n kubemark xxx-minion-xxx > ${LOG_DIR}/hollow-node-logs/xxx-minion-xxx.log
 ```
