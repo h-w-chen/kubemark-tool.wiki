@@ -78,20 +78,27 @@ nohup ./cmd/clusterloader --nodes=100 --provider=kubemark --kubeconfig=/home/${U
 ```
 cd ~/logs/perf-test/gce-100/hwtest-0708-100
 tail -f perf-run.log
+```
 
-// given kubemark master host name as foo-kubemark-master,
+* master component logs
+ 
+given kubemark master host name as foo-kubemark-master,
+```
 mkdir -p ${LOG_DIR}/kubemark-master-logs/
 cd kubemark-master-logs/
 gcloud compute scp foo-kubemark-master:/var/log/kube* .
+```
 
+* Hollow-node kubelet log
+
+Split into 2 parts: real stdout output, and stderr output.
+hollow-kubelet log (stdout) is redirected to /var/log/kubelet-$(NODE_NAME).log on the minion nodes. Make sure you have sufficient permission in order to fetch it. stderr can be triivially fetch using kubectl tool.
+```
 mkdir -p ${LOG_DIR}/hollow-node-logs/
 cd ~/kubernetes/
+gcloud compute scp --tunnel-through-iap --zone us-central1-b ${RUN_PREFIX}-minion-group-xxxx:/var/log/kubelet-hollow-node-xxxx.log . 
+cd ~/kubernetes/
 ./cluster/kubectl.sh logs -n kubemark hollow-node-xxxxx hollow-kubelet > ${LOG_DIR}/hollow-node-logs/hollow-node-xxxxx.log
-```
-
-hollow-kubelet log is redirected to /var/log/kubelet-$(NODE_NAME).log on the minion nodes. Make sure you have sufficient permission, run
-```
-gcloud compute scp --internal-ip --zone us-central1-b ${RUN_PREFIX}-minion-group-xxxx:/var/log/kubelet-hollow-node-xxxx.log . 
 ```
 
 * Save Prometheus data
