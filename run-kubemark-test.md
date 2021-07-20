@@ -121,8 +121,8 @@ gcloud compute scp foo-kubemark-master:/etc/srv/kubernetes/prometheus-2.2.1.linu
 ```
 ./cluster/kubectl.sh create clusterrolebinding my-master-kubelet --clusterrole=system:node --user=kubelet
 ./cluster/kubectl.sh create clusterrolebinding my-node-kubelet --clusterrole=system:node-bootstrapper --group=system:nodes
-./cluster/kubectl.sh create clusterrolebinding my-kubelet-bootstrap --clusterrole=system:node-bootstrapper --user=kubelet-bootstrap
-./cluster/kubectl.sh create clusterrolebinding my-node-newcsr --clusterrolesystem:certificates.k8s.io:certificatesigningrequests:nodeclient --group system:nodes 
+# ./cluster/kubectl.sh create clusterrolebinding my-kubelet-bootstrap --clusterrole=system:node-bootstrapper --user=kubelet-bootstrap
+./cluster/kubectl.sh create clusterrolebinding my-node-newcsr --clusterrole system:certificates.k8s.io:certificatesigningrequests:nodeclient --group system:nodes 
 ```
 
 not sure why leader-elect=false makes RBAC settings missing. Anyway, kubelet (node) needs to have access to resources of node + system:certificates.k8s.io:certificatesigningrequests. See [kubelet TLS bootstrapping](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet-tls-bootstrapping/) for more details.
