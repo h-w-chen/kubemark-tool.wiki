@@ -114,3 +114,14 @@ gcloud compute ssh foo-kubemark-master --command 'curl -XPOST http://localhost:9
 gcloud compute ssh foo-kubemark-master --command 'cd /etc/srv/kubernetes/prometheus-2.2.1.linux-amd64/data/; sudo tar -czf prometheus_data_kubemark.gz snapshots/'
 gcloud compute scp foo-kubemark-master:/etc/srv/kubernetes/prometheus-2.2.1.linux-amd64/data/prometheus_data_kubemark.gz .
 ```
+
+### Misc Issues
+* kubelet cannot register when --leader-elect=false is set to KCM + Sched
+
+```
+$ ./cluster/kubectl.sh create clusterrolebinding my-node-bootstrap --clusterrole=system:node-bootstrapper --group=system:nodes
+$ ./cluster/kubectl.sh create clusterrolebinding xxx1100 --clusterrole=system:node --group=system:nodes
+```
+
+not sure why leader-elect=false makes RBAC settings missing. Anyway, kubelet (node) needs to have access to resources of node + system:certificates.k8s.io:certificatesigningrequests
+
