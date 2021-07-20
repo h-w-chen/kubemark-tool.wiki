@@ -123,5 +123,5 @@ $ ./cluster/kubectl.sh create clusterrolebinding my-node-bootstrap --clusterrole
 $ ./cluster/kubectl.sh create clusterrolebinding xxx1100 --clusterrole=system:node --group=system:nodes
 ```
 
-not sure why leader-elect=false makes RBAC settings missing. Anyway, kubelet (node) needs to have access to resources of node + system:certificates.k8s.io:certificatesigningrequests
+not sure why leader-elect=false makes RBAC settings missing. Anyway, kubelet (node) needs to have access to resources of node + system:certificates.k8s.io:certificatesigningrequests. See [kubelet TLS bootstrapping](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet-tls-bootstrapping/) for more details.
 
