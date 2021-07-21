@@ -115,6 +115,21 @@ gcloud compute ssh foo-kubemark-master --command 'cd /etc/srv/kubernetes/prometh
 gcloud compute scp foo-kubemark-master:/etc/srv/kubernetes/prometheus-2.2.1.linux-amd64/data/prometheus_data_kubemark.gz .
 ```
 
+* periodical pprof data collection
+
+Sometimes it is desired to collect pprof data (cpu, memory, mutex...) for various master components (api-server, KCM, scheduler...). Below is one way to save pprof data every 30 minutes:
+```bash
+CURRENTTIME=`date +"%Y-%m-%d-%T"`
+curl http://127.0.0.1:8080/debug/pprof/profile   -o apiserver-profile-${CURRENTTIME}.pprof
+curl http://127.0.0.1:8080/debug/pprof/heap      -o apiserver -heap-${CURRENTTIME}.pprof
+curl http://127.0.0.1:8080/debug/pprof/goroutine -o apiserver-goroutine-${CURRENTTIME}.pprof
+curl http://127.0.0.1:8080/debug/pprof/mutex     -o apiserver-mutex-${CURRENTTIME}.pprof
+curl http://127.0.0.1:8080/pprof/block           -o apiserver-block-${CURRENTTIME}.pprof
+curl http://127.0.0.1:8080/pprof/threadcreate    -o apiserver-threadcreate-${CURRENTTIME}.pprof
+```
+
+These pprof files can be analyzed by go tool, e.g. ```go tool pprof ./apiserver-profile-2021-07-21-19\:30\:05.pprof```
+
 ### Misc Issues
 * kubelet cannot register when --leader-elect=false is set to KCM + Sched
 
