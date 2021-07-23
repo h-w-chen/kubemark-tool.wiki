@@ -142,3 +142,9 @@ These pprof files can be analyzed by go tool, e.g. ```go tool pprof ./apiserver-
 
 not sure why leader-elect=false makes RBAC settings missing. Anyway, kubelet (node) needs to have access to resources of node + system:certificates.k8s.io:certificatesigningrequests. See [kubelet TLS bootstrapping](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet-tls-bootstrapping/) for more details.
 
+* to save etcd snapshot
+
+```
+ETCDCTL_API=3 ./etcdctl --cacert /etc/srv/kubernetes/pki/etcd-apiserver-ca.crt --cert /etc/srv/kubernetes/pki/etcd-a
+piserver-client.crt --key /etc/srv/kubernetes/pki/etcd-apiserver-client.key snapshot save /tmp/etcd-snapshot.db
+```
